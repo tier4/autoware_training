@@ -11,12 +11,12 @@ artifacts:
       type: custom
       runtime:
         type: standard1/amd64/large
-      source:
-        vcstool:
-          repositories_files:
-            - repositories/autoware.repos
-            - repositories/simulator.repos
-          import_path: src
+      # source:
+      #   vcstool:
+      #     repositories_files:
+      #       - repositories/autoware.repos
+      #       - repositories/simulator.repos
+      #     import_path: src
       environment_variables:
         AUTOWARE_PATH: /opt/autoware
         DEBIAN_FRONTEND: noninteractive
@@ -66,8 +66,10 @@ artifacts:
               mountpoint: /tmp/build/cache/ccache
           build_result_reuse:
             key_files:
+              - .webauto-ci.yml
               - .webauto-ci/main/autoware-build/**/*
-              - src/**/*
+              - repositories/autoware.repos
+              - repositories/simulator.repos
       base_container_image:
         from: ubuntu:22.04
       output_container_image:
